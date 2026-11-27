@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love — Share moments</title>
+<style>
+:root{--bg:#fafafa;--card:#fff;--text:#262626;--muted:#777;--line:#e8e8e8;--pink:#e1306c;--purple:#833ab4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px Arial,sans-serif}
+.layout{max-width:1100px;margin:auto;display:grid;grid-template-columns:220px minmax(0,600px) 250px;gap:28px;padding:22px 16px}
+.sidebar{position:sticky;top:20px;height:calc(100vh - 40px);display:flex;flex-direction:column;gap:12px}
+.logo{font:italic bold 34px Georgia;margin:8px 0 20px;background:linear-gradient(45deg,var(--purple),var(--pink));color:transparent;background-clip:text}
+.nav{display:flex;align-items:center;gap:14px;padding:13px;border-radius:10px;cursor:pointer;font-size:16px}.nav:hover,.nav.active{background:#eee;font-weight:bold}.ico{font-size:22px;width:26px;text-align:center}
+main{min-width:0}.stories{display:flex;gap:14px;overflow:auto;background:white;border:1px solid var(--line);padding:16px;border-radius:12px;margin-bottom:20px}
+.story{flex:0 0 66px;text-align:center;font-size:12px;cursor:pointer}.ring{width:62px;height:62px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#ffcc00,#e1306c,#833ab4);margin:auto auto 6px}.ring img{width:100%;height:100%;object-fit:cover;border:3px solid white;border-radius:50%}
+.post{background:white;border:1px solid var(--line);border-radius:12px;margin-bottom:20px;overflow:hidden}.posthead{display:flex;align-items:center;gap:10px;padding:12px}.avatar{width:36px;height:36px;border-radius:50%;object-fit:cover}.user{font-weight:bold}.dots{margin-left:auto;font-size:22px}.photo{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#eee}.actions{display:flex;gap:14px;padding:12px 14px;font-size:25px}.actions span{cursor:pointer}.bookmark{margin-left:auto}.postbody{padding:0 14px 14px}.likes{font-weight:bold;margin-bottom:8px}.caption{line-height:1.5}.commentline{color:var(--muted);margin-top:8px}.addcomment{display:flex;border-top:1px solid var(--line);padding:12px;gap:10px}.addcomment input{border:0;outline:0;flex:1}.addcomment button{border:0;background:none;color:#0095f6;font-weight:bold;cursor:pointer}
+.right{padding-top:8px}.profileline{display:flex;align-items:center;gap:10px;margin-bottom:24px}.profileline .user{flex:1}.small{color:#0095f6;font-weight:bold;cursor:pointer;font-size:12px}.suggest{display:flex;align-items:center;gap:10px;margin:16px 0}.suggest .avatar{width:34px;height:34px}.suggest .name{flex:1;font-size:13px}.muted{color:var(--muted);font-size:12px}.sectionhead{display:flex;justify-content:space-between;color:var(--muted);font-weight:bold;font-size:14px}
+.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}.searchbox{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#f3f3f3;margin-bottom:16px}
+.modal{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.modal.open{display:flex}.modalbox{background:white;border-radius:14px;padding:22px;width:min(420px,100%);max-height:85vh;overflow:auto}.modalbox h2{margin-top:0}.modalbox input,.modalbox textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;margin:8px 0}.primary{background:linear-gradient(45deg,var(--purple),var(--pink));color:white;border:0;border-radius:8px;padding:11px 18px;font-weight:bold;cursor:pointer}.close{float:right;border:0;background:none;font-size:22px;cursor:pointer}.reelcard{background:#111;color:white;border-radius:12px;overflow:hidden;margin-bottom:20px;position:relative}.reelcard img{width:100%;height:520px;object-fit:cover;opacity:.9}.reeltext{position:absolute;bottom:18px;left:18px;color:white;text-shadow:0 1px 4px #000}
+#notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#222;color:white;padding:12px 18px;border-radius:20px;display:none;z-index:10}
+@media(max-width:900px){.layout{grid-template-columns:70px minmax(0,600px);justify-content:center}.sidebar{width:70px}.logo{font-size:24px}.nav{justify-content:center;padding:14px 4px}.nav .label{display:none}.right{display:none}}
+@media(max-width:600px){.layout{display:block;padding:0}.sidebar{position:fixed;bottom:0;top:auto;height:58px;width:100%;background:white;border-top:1px solid var(--line);z-index:4;flex-direction:row;justify-content:space-around;gap:0;padding:0 4px}.logo,.nav .label{display:none}.nav{padding:10px 5px}.nav .ico{font-size:24px}.stories{border-radius:0;margin-bottom:12px}.post{border-radius:0;border-left:0;border-right:0;margin-bottom:12px}main{padding-bottom:60px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="logo">Love</div>
+<div class="nav active" data-page="home"><span class="ico">⌂</span><span class="label">Home</span></div>
+<div class="nav" data-page="search"><span class="ico">⌕</span><span class="label">Search</span></div>
+<div class="nav" data-page="reels"><span class="ico">▣</span><span class="label">Reels</span></div>
+<div class="nav" data-page="messages"><span class="ico">✉</span><span class="label">Messages</span></div>
+<div class="nav" data-page="create"><span class="ico">＋</span><span class="label">Create post</span></div>
+<div class="nav" data-page="profile"><span class="ico">◎</span><span class="label">Profile</span></div>
+</aside>
+<main>
+<div class="stories" id="stories"></div>
+<div id="feed"></div>
+</main>
+<aside class="right">
+<div class="profileline"><img class="avatar" src="https://i.pravatar.cc/100?img=12"><div class="user">your_profile<div class="muted">Welcome to Love</div></div><span class="small" onclick="toast('You are viewing your profile')">Profile</span></div>
+<div class="panel"><div class="sectionhead"><span>Suggestions for you</span><span style="color:#222">See all</span></div><div id="suggestions"></div></div>
+<div class="muted">About · Help · Privacy · Terms</div><div class="muted" style="margin-top:12px">© 2026 LOVE</div>
+</aside>
+</div>
+<div class="modal" id="modal"><div class="modalbox"><button class="close" onclick="closeModal()">×</button><div id="modalcontent"></div></div></div>
+<div id="notice"></div>
+<script>
+const people=['Aarav','Meera','Riya','Kabir','Anaya','Ishaan','Priya'];
+const pics=['https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80','https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=80','https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=80','https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=80','https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80'];
+let posts=people.map((name,i)=>({name,img:pics[i%pics.length],caption:['Little moments, big memories ✨','A day full of sunshine ☀️','Find beauty in the ordinary 🌿','Weekend mood 💫','Somewhere peaceful'][i%5],likes:Math.floor(100+i*137),liked:false,comments:[]}));
+let following=new Set();
+function avatar(i){return `https://i.pravatar.cc/100?img=${i+12}`}
+function renderStories(){document.getElementById('stories').innerHTML='<div class="story" onclick="openCreate()"><div class="ring"><img src="'+avatar(0)+'"></div>Your story</div>'+people.map((p,i)=>`<div class="story" onclick="toast('${p}’s story')"><div class="ring"><img src="${avatar(i+1)}"></div>${p}</div>`).join('')}
+function renderFeed(list=posts){document.getElementById('feed').innerHTML=list.map((p,i)=>`<article class="post"><div class="posthead"><img class="avatar" src="${avatar(i%7)}"><span class="user">${p.name}</span><span class="muted">• 2h</span><span class="dots">···</span></div><img class="photo" src="${p.img}" alt="Post photo"><div class="actions"><span onclick="like(${i})">${p.liked?'❤️':'♡'}</span><span onclick="comment(${i})">♧</span><span onclick="toast('Share link copied (demo)')">➤</span><span class="bookmark" onclick="toast('Saved (demo)')">♧</span></div><div class="postbody"><div class="likes">${p.likes.toLocaleString()} likes</div><div class="caption"><b>${p.name}</b> ${p.caption}</div><div class="commentline" onclick="comment(${i})">View ${p.comments.length||'all'} comments</div></div><div class="addcomment"><input id="c${i}" placeholder="Add a comment..."><button onclick="addComment(${i})">Post</button></div></article>`).join('')}
+function like(i){posts[i].liked=!posts[i].liked;posts[i].likes+=posts[i].liked?1:-1;renderFeed()}
+function comment(i){document.getElementById('c'+i)?.focus()}
+function addComment(i){let el=document.getElementById('c'+i);if(el.value.trim()){posts[i].comments.push(el.value.trim());renderFeed();toast('Comment added')}}
+function renderSuggestions(){document.getElementById('suggestions').innerHTML=people.slice(0,5).map((p,i)=>`<div class="suggest"><img class="avatar" src="${avatar(i+2)}"><div class="name"><b>${p}</b><div class="muted">Suggested for you</div></div><span class="small" onclick="follow('${p}',this)">${following.has(p)?'Following':'Follow'}</span></div>`).join('')}
+function follow(p,el){if(following.has(p)){following.delete(p)}else following.add(p);el.textContent=following.has(p)?'Following':'Follow';toast(following.has(p)?'Following '+p:'Unfollowed '+p)}
+function toast(t){let n=document.getElementById('notice');n.textContent=t;n.style.display='block';setTimeout(()=>n.style.display='none',2200)}
+function showModal(content){document.getElementById('modalcontent').innerHTML=content;document.getElementById('modal').classList.add('open')}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+function openCreate(){showModal(`<h2>Create a post</h2><p class="muted">Choose a photo URL and write a caption.</p><input id="newimg" placeholder="Image URL (optional)"><textarea id="newcap" placeholder="Write a caption..."></textarea><button class="primary" onclick="createPost()">Share</button>`)}
+function createPost(){let img=document.getElementById('newimg').value.trim()||pics[0],caption=document.getElementById('newcap').value.trim()||'New moment 💖';posts.unshift({name:'your_profile',img,caption,likes:0,liked:false,comments:[]});closeModal();renderFeed();toast('Post shared in this demo')}
+function openSearch(){showModal(`<h2>Search Love</h2><input id="searchinput" placeholder="Search people or captions..." oninput="doSearch(this.value)"><div id="searchresults" class="muted">Try a name or word from a caption.</div>`)}
+function doSearch(q){let results=posts.filter(p=>(p.name+' '+p.caption).toLowerCase().includes(q.toLowerCase()));document.getElementById('searchresults').innerHTML=results.map(p=>`<p><b>${p.name}</b> — ${p.caption}</p>`).join('')||'No results found'}
+function openMessages(){showModal(`<h2>Messages</h2><input placeholder="Search chats"><div class="suggest"><img class="avatar" src="${avatar(2)}"><div class="name"><b>Meera</b><div class="muted">Hey! How are you?</div></div><span class="small" onclick="chat('Meera')">Message</span></div><div class="suggest"><img class="avatar" src="${avatar(3)}"><div class="name"><b>Aarav</b><div class="muted">That reel was cool!</div></div><span class="small" onclick="chat('Aarav')">Message</span></div>`)}
+function chat(name){showModal(`<h2>Chat with ${name}</h2><div id="chatlog" class="panel" style="min-height:120px"> <p class="muted">This is a local demo chat.</p></div><input id="chatmsg" placeholder="Write a message..."><button class="primary" onclick="sendMsg()">Send</button>`)}
+function sendMsg(){let v=document.getElementById('chatmsg').value.trim();if(v){document.getElementById('chatlog').innerHTML+=`<p style="text-align:right">${v}</p>`;document.getElementById('chatmsg').value=''}}
+function showReels(){document.getElementById('stories').style.display='none';document.getElementById('feed').innerHTML=posts.slice(0,3).map((p,i)=>`<div class="reelcard"><img src="${pics[(i+2)%pics.length]}"><div class="reeltext"><b>@${p.name}</b><p>${p.caption}</p><button class="primary" onclick="like(${i})">♡ Like reel</button></div></div>`).join('')}
+function profile(){document.getElementById('stories').style.display='flex';document.getElementById('feed').innerHTML=`<div class="panel" style="text-align:center"><img class="avatar" style="width:80px;height:80px" src="${avatar(0)}"><h2>your_profile</h2><p>0 posts · ${following.size} following</p><button class="primary" onclick="openCreate()">Create post</button></div>`}
+document.querySelectorAll('.nav').forEach(n=>n.addEventListener('click',()=>{document.querySelectorAll('.nav').forEach(x=>x.classList.remove('active'));n.classList.add('active');let p=n.dataset.page;if(p==='home'){document.getElementById('stories').style.display='flex';renderFeed()}if(p==='search')openSearch();if(p==='reels')showReels();if(p==='messages')openMessages();if(p==='create')openCreate();if(p==='profile')profile()}));
+renderStories();renderFeed();renderSuggestions();
+</script>
+</body>
+</html>
